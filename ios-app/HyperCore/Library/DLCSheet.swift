@@ -565,13 +565,13 @@ struct DLCSheet: View {
             return (file, own)
         }
         reloadCount += 1
-        let turn = reloadCount, id = id
+        let turn = reloadCount, gameID = id   // Alpha/Xcode26.6: `id = id` makes earlier closures capture the local before declaration
         // every file's headers are read: off the main thread, like the row of the game's page
         Task {
-            let r = await Task.detached(priority: .userInitiated) { Self.read(id, candidates: candidates) }.value
+            let r = await Task.detached(priority: .userInitiated) { Self.read(gameID, candidates: candidates) }.value
             guard turn == reloadCount else { return }   // a later reload is under way
             stagedImgs = r.imgs
-            hasUserImgs = !DLCStore.userImages(id).isEmpty
+            hasUserImgs = !DLCStore.userImages(gameID).isEmpty
             attached = r.attached
             offers = r.offers
         }
