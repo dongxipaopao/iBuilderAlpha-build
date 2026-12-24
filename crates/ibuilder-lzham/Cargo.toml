@@ -1,0 +1,12 @@
+[package]
+name = "ibuilder-lzham"
+description = "Public-domain LZHAM decompressor (from dm/third_party/lzham) for .DATNX shader extraction"
+edition.workspace = true
+version.workspace = true
+license = "Unlicense"
+
+[lib]
+doctest = false
+
+[build-dependencies]
+cc = "1"

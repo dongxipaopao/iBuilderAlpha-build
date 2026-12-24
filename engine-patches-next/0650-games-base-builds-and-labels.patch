@@ -1,0 +1,26 @@
+# RE-BASED 2026-12-19 on 9f59267eda5f (seedds/nxnative) + LNPANDY/NX2Apple c2a619b3 (rebased fork d70893f6): applied without conflict
+diff --git a/dm/games/0100E5600D446000/game.tsv b/dm/games/0100E5600D446000/game.tsv
+index d14ecdb9..950a0c3e 100644
+--- a/dm/games/0100E5600D446000/game.tsv
++++ b/dm/games/0100E5600D446000/game.tsv
+@@ -10,6 +10,7 @@ pad_layout	full
+ fps_target	60
+ 
+ build	v131072	1.0.2	main=c32b29cb5fba96d9cbae5927951d3589	subsdk0=8c7efbf9ec30fbec1463fb1fb28487a2	sdk=df8e03941d2c1b847fe69b8c070a249f
++build	v0	1.0.0	main=b674eae1de612966e022bca01e300026	subsdk0=686959bc437df4bfac9726cea5e73c57	sdk=8c5bfaea983d5f3e4fb9a41260bd8ff3
+ package	v131072
+ shader_versions	v131072
+ 
+diff --git a/dm/games/0100F4C009322000/game.tsv b/dm/games/0100F4C009322000/game.tsv
+index 153e3a3c..46a91606 100644
+--- a/dm/games/0100F4C009322000/game.tsv
++++ b/dm/games/0100F4C009322000/game.tsv
+@@ -15,7 +15,7 @@ app_category	public.app-category.strategy-games
+ pad_layout	full
+ 
+ # ---- Versions ----
+-build	v327680	1.2.0	main=d467f5ad367bbee88c51f8c468143cf2	subsdk0=08017c1724547bca2faf28e22598d22a	sdk=189f7f5188482508612f96a2daae5d9b
++build	v327680	1.1.3	main=d467f5ad367bbee88c51f8c468143cf2	subsdk0=08017c1724547bca2faf28e22598d22a	sdk=189f7f5188482508612f96a2daae5d9b
+ package	v327680
+ shader_versions	v327680
+ 
