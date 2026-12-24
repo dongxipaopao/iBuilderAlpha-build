@@ -199,7 +199,8 @@ struct GameSheet: View {
 
     var body: some View {
         let palette = CoverPalette.forItem(name: item.name, iconData: item.icon)
-        ZStack(alignment: .bottom) {
+        // Alpha/Xcode26.6: AnyView erasure splits type-checking (upstream body times out on Xcode 26.6, ok on 27)
+        let base = AnyView(ZStack(alignment: .bottom) {
             ScrollView {
                 VStack(spacing: 0) {
                     // sections erased for the iPhone's 1 MB main stack (see SettingsHome.body)
@@ -257,7 +258,8 @@ struct GameSheet: View {
         .background(Theme.sheet.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .environment(\.gameAccent, palette.bright)
-        .environment(\.gameOnAccent, palette.onAccent)
+        .environment(\.gameOnAccent, palette.onAccent))
+        let mid = AnyView(base
         .onAppear {
             reload()
             loadPerfMeta()
@@ -325,6 +327,8 @@ struct GameSheet: View {
                 }
             )
         }
+        )
+        return AnyView(mid
         .sheet(isPresented: $showMods, onDismiss: { reload() }) {
             ModsSheet(name: item.name, titleId: id, built: item.state == .built) {
                 dismiss(); shelf.build(item, library: library, chain: chain, queue: queue)
@@ -399,7 +403,7 @@ struct GameSheet: View {
             onPick: handleP12Pick,
             onCancel: { pendingP12 = nil; p12Passphrase = "" },
             onCommit: commitPickedP12
-        ))
+        )))
     }
 
     // MARK: Parts

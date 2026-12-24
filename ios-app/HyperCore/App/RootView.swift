@@ -81,7 +81,8 @@ struct RootView: View {
     }
 
     private func content(pad: Bool, landscapeConsole: Bool) -> some View {
-        ZStack(alignment: .bottom) {
+        // Alpha/Xcode26.6: AnyView erasure splits type-checking (see GameSheet)
+        let base = AnyView(ZStack(alignment: .bottom) {
             Theme.ambient
             if !pad && !landscapeConsole {
                 FocusGlowBackground()
@@ -129,7 +130,8 @@ struct RootView: View {
                     }
                 }
             }
-        }
+        })
+        let mid = AnyView(base
         // Files app / "Ouvrir avec": a URL that is NOT in Documents/Inbox arrived in place.  The scene
         // delegate would also carry `options.openInPlace`, but taking over the scene breaks
         // SwiftUI's own window setup; the Inbox path is the same signal and costs nothing.
@@ -178,6 +180,8 @@ struct RootView: View {
             .onAppear { startPlaying(game) }
             .onDisappear { cancelPlayLaunch() }
         }
+        )
+        return AnyView(mid
         .coverChooser()
         .overlay { if let name = shelf.preparing { PreparingOverlay(name: name) } }
         .overlay { BootRefillOverlay() }   // « Vérification des shaders du démarrage… » (Engine/BootRefill.swift), up between « Jouer » and the game
@@ -339,7 +343,7 @@ struct RootView: View {
         .environmentObject(chain)
         .environmentObject(sources)
         .environmentObject(queue)
-        .environmentObject(shelf)
+        .environmentObject(shelf))
     }
 
     private func cancelPlayLaunch() {

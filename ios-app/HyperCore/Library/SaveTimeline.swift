@@ -77,8 +77,9 @@ struct SaveTimelineView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        // Alpha/Xcode26.6: AnyView erasure splits type-checking (see GameSheet)
+        return AnyView(NavigationStack {
+            AnyView(ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     summary
                     profilesCard
@@ -132,6 +133,7 @@ struct SaveTimelineView: View {
                     .accessibilityIdentifier("save-timeline-compare")
                 }
             }
+            )
             .alert("Restaurer cette copie ?", isPresented: Binding(get: { restoreCandidate != nil }, set: { if !$0 { restoreCandidate = nil } }),
                    presenting: restoreCandidate) { snap in
                 Button("Restaurer") { restore(snap) }
@@ -184,7 +186,7 @@ struct SaveTimelineView: View {
             .sheet(item: $comparison) { c in
                 SaveDiffSheet(from: c.from, to: c.to, diff: c.diff)
             }
-        }
+        })
         .preferredColorScheme(.dark)
         .task { await load() }
     }
