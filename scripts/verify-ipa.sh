@@ -4,7 +4,7 @@
 #   scripts/verify-ipa.sh <ipa|app> [device|simulator]
 #
 # Every line is a claim about the artifact, not about the source tree:
-#   * the bundle carries dev.ibuilder.app and the iBuilderNX display name;
+#   * the bundle carries dev.ibuilder.alpha and the iBuilderAlpha display name (Alpha line);
 #   * Documents are visible (UIFileSharingEnabled + LSSupportsOpeningDocumentsInPlace);
 #   * the Rust core is linked (ibuilder_* symbols in the executable);
 #   * the shader bridge is embedded as an iOS framework with our install name, and is NOT in the
@@ -23,8 +23,8 @@ KIND="${2:-device}"
 # A Light build ships without the shader bridge on purpose: the four bridge claims are then stated,
 # not silently dropped.
 VARIANT="${3:-${VARIANT:-full}}"
-EXPECT_ID="dev.ibuilder.app"
-EXPECT_NAME="iBuilderNX"
+EXPECT_ID="dev.ibuilder.alpha"  # Alpha identity (upstream: dev.ibuilder.app)
+EXPECT_NAME="iBuilderAlpha"  # Alpha identity (upstream: iBuilderNX)
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/ibuildernx-verify.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
